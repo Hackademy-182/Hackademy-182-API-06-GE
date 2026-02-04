@@ -1,0 +1,60 @@
+body {
+    background: #07070c;
+    color: #eaeaf2;
+    overflow-x: hidden;
+}
+.chaos-nav {
+    background: linear-gradient(120deg, #0f172a, #020617, #0f172a);
+    background-size: 200% 200%;
+    animation: navFlow 12s ease infinite;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@keyframes navFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.chaos-nav .nav-link,
+.chaos-nav .navbar-brand {
+    color: #e5e7eb !important;
+    position: relative;
+}
+
+.chaos-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4, #f43f5e);
+    transition: 0.3s;
+}
+
+.chaos-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.chaos-nav .nav-link:hover {
+    color: #fff !important;
+    text-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+}
+.scrollbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    transform-origin: left;
+    z-index: 9999;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4, #f43f5e);
+}
