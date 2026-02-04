@@ -1,3 +1,5 @@
+{{ count($genres ?? []) }}
+
 <nav class="navbar navbar-expand-lg chaos-nav fixed-top">
     <div class="container">
         <a class="navbar-brand fw-bold" href="{{ route('anime.home') }}">
@@ -10,22 +12,13 @@
 
         <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav me-auto gap-lg-3 align-items-lg-center">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('anime.index') }}">Top</a>
+                <li class="nav-item"><a class="nav-link" href="{{ route('anime.index', ['tab' => 'top']) }}">Top</a>
                 </li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('anime.index', ['tab' => 'new']) }}">Nuovi</a>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('anime.index', ['tab' => 'upcoming']) }}">In
+                        arrivo</a></li>
 
-                <li class="nav-item">
-                    <a class="nav-link"
-                        href="{{ route('anime.search', ['order_by' => 'start_date', 'sort' => 'desc']) }}">
-                        Nuovi
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('anime.search', ['status' => 'upcoming']) }}">
-                        In arrivo
-                    </a>
-                </li>
 
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">

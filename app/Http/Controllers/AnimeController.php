@@ -9,13 +9,14 @@ class AnimeController extends Controller
 {
     public function index(JikanClient $j)
     {
-        $top = Cache::remember('top_anime', 600, fn () => ($j->get('/top/anime', ['limit' => 12, 'sfw' => true])['data'] ?? [])
-        );
+        $tab = request('tab', 'top'); // top|new|upcoming
+        $items = match ($tab) {
+            'new' => $j->get('/seasons/now', ['limit' => 12])['data'] ?? [],
+            'upcoming' => $j->get('/seasons/upcoming', ['limit' => 12])['data'] ?? [],
+            default => $j->get('/top/anime', ['limit' => 12])['data'] ?? [],
+        };
 
-        $genres = Cache::remember('anime_genres', 3600, fn () => ($j->get('/genres/anime')['data'] ?? [])
-        );
-
-        return view('anime.index', compact('top', 'genres'));
+        return view('anime.index', compact('items', 'tab'));
     }
 
     public function search(JikanClient $j)
